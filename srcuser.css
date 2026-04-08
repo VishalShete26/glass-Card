@@ -1,0 +1,144 @@
+/* ================= RESET ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* ================= BODY ================= */
+body {
+    background: #000;
+    font-family: "Outfit", sans-serif;
+    min-height: 100vh;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 40px;
+}
+
+/* ================= INPUT ================= */
+.inp {
+    padding: 12px 20px;
+    border-radius: 8px;
+    outline: none;
+    border: none;
+    background: #111;
+    color: #fff;
+    width: 250px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.inp::placeholder {
+    color: #666;
+}
+
+.inp:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+    transform: scale(1.03);
+}
+
+/* ================= CARDS CONTAINER ================= */
+.cards {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    width: 100%;
+    padding: 20px;
+    scroll-behavior: smooth;
+
+    justify-content: flex-start;
+
+    /* Optional smooth snapping */
+    scroll-snap-type: x mandatory;
+}
+
+/* Scrollbar */
+.cards::-webkit-scrollbar {
+    height: 8px;
+}
+
+.cards::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+/* ================= CARD ================= */
+.card {
+    flex: 0 0 auto; /* 🔥 prevents shrinking */
+    width: 200px;
+    height: 300px;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    transition: 0.3s ease;
+
+    /* Optional snap */
+    scroll-snap-align: start;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+/* ================= IMAGE ================= */
+.bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ================= BLUR EFFECT ================= */
+.blurred-layer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: bottom;
+    filter: blur(10px);
+    z-index: 1;
+
+    /* Fade mask */
+    mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+
+    /* Safari support */
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+}
+
+/* ================= CONTENT ================= */
+.content {
+    position: absolute;
+    bottom: 0;
+    padding: 20px;
+    color: white;
+    z-index: 2;
+}
+
+.content h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.content p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #000000;
+}
